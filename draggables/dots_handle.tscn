@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cu1d3cipndve2"]
+
+[ext_resource type="PackedScene" uid="uid://bp6aim6o2px1o" path="res://draggables/draggable.tscn" id="1_1mxhy"]
+[ext_resource type="Script" uid="uid://npmnej83ahil" path="res://draggables/dots_handle.gd" id="2_007mr"]
+
+[node name="dots_handle" unique_id=1824391289 instance=ExtResource("1_1mxhy")]
+script = ExtResource("2_007mr")

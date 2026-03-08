@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://dgngew8dpvhja"]
+
+[ext_resource type="Texture2D" uid="uid://dketbbsxagwqs" path="res://assets/map_1.jpg" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://db2orb588mwy6" path="res://draggables/bezier_handle.tscn" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://dgf10l0sw6d00" path="res://line_manager.gd" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://dle77fv2knn58" path="res://globe.gd" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://cu1d3cipndve2" path="res://draggables/dots_handle.tscn" id="4_lquwl"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ig7tw"]
+viewport_path = NodePath("SubViewportContainer/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_ig7tw")
+
+[sub_resource type="SphereMesh" id="SphereMesh_0xm2m"]
+
+[node name="Node3D" type="HBoxContainer" unique_id=145965061]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1395324976]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1387991348]
+handle_input_locally = false
+physics_object_picking = true
+size = Vector2i(574, 648)
+render_target_update_mode = 4
+
+[node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport" unique_id=904223689]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ig7tw")
+
+[node name="LineManager" type="Line2D" parent="SubViewportContainer/SubViewport" unique_id=1227435188]
+position = Vector2(213, 131)
+points = PackedVector2Array(-4, -3)
+script = ExtResource("3_h2yge")
+bezier_scene = ExtResource("3_1bvp3")
+dots_scene = ExtResource("4_lquwl")
+
+[node name="SubViewportContainer2" type="SubViewportContainer" parent="." unique_id=1425778999]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer2" unique_id=1860784723]
+handle_input_locally = false
+size = Vector2i(574, 648)
+render_target_update_mode = 4
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer2/SubViewport" unique_id=1482493458]
+material_override = SubResource("StandardMaterial3D_0xm2m")
+mesh = SubResource("SphereMesh_0xm2m")
+script = ExtResource("4_1bvp3")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewportContainer2/SubViewport" unique_id=1494294717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4486418, 10.792122)
+omni_range = 20.0
+omni_attenuation = 0.5
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer2/SubViewport" unique_id=1741623972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2029694)
+current = true

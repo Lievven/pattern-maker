@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bp6aim6o2px1o"]
+
+[ext_resource type="Script" uid="uid://cn0tsjuxk4x1" path="res://draggables/draggable.gd" id="1_23t8e"]
+[ext_resource type="Texture2D" uid="uid://wwe8wh7xm8c6" path="res://assets/joint_white_1.png" id="2_u6fe1"]
+[ext_resource type="Texture2D" uid="uid://dli4lds05eof0" path="res://assets/joint_white_2.png" id="3_dtr5r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_76ejt"]
+radius = 11.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iufs2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_u6fe1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_dtr5r")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Draggable" type="Area2D" unique_id=1824391289]
+script = ExtResource("1_23t8e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=630831538]
+shape = SubResource("CircleShape2D_76ejt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2107325827]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_iufs2")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

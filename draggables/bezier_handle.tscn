@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://db2orb588mwy6"]
+
+[ext_resource type="PackedScene" uid="uid://bp6aim6o2px1o" path="res://draggables/draggable.tscn" id="1_awei5"]
+[ext_resource type="Script" uid="uid://bwt1l1iykpkij" path="res://draggables/bezier_handle.gd" id="2_vj72o"]
+
+[node name="BezierHandle" unique_id=1824391289 instance=ExtResource("1_awei5")]
+script = ExtResource("2_vj72o")
